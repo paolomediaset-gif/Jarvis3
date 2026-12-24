@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#03070d">
+<title>J.A.R.V.I.S</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d1534;color:#fff;font-family:"Open Sans",-apple-system,system-ui,sans-serif}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:700px;margin:0 auto;padding-top:env(safe-area-inset-top)}
+header{position:relative;text-align:center;padding-top:22px;flex:none}
+#logo{display:block;width:80%;margin:0 auto}
+#gear{position:absolute;right:0;top:0;width:14%;height:66px;background:#02030a;border:0;cursor:pointer}
+#ora{font-size:30px;font-weight:700;margin-top:6px}
+#saluto{font-size:17px;padding:0 12px}
+#chat{flex:1;overflow-y:auto;padding:16px 12px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:88%;line-height:1.45;font-size:16px;white-space:pre-wrap;overflow-wrap:break-word}
+.io{align-self:flex-end;background:#2b2f55;border-radius:14px;padding:9px 13px}
+.j{align-self:flex-start}
+.j img{display:block;max-width:100%;max-height:260px;border-radius:10px;margin-top:10px;border:1px solid #4be8f0}
+.j a{display:block;color:#7fdfe8;font-size:12px;margin-top:4px}
+form{flex:none;padding:0 0 calc(12px + env(safe-area-inset-bottom))}
+#testo{width:100%;background:#2b2f55;border:0;border-radius:6px;color:#fff;font:inherit;font-size:17px;padding:24px 14px;outline:none}
+#testo::placeholder{color:#fff}
+dialog{margin:auto;width:92%;max-width:440px;max-height:90vh;overflow:auto;background:#111a3d;color:#fff;border:1px solid #4be8f0;border-radius:14px;padding:18px}
+dialog::backdrop{background:#000b}
+h2{font-size:19px}h3{font-size:15px;color:#4be8f0;margin-top:18px}
+label{display:block;font-size:13px;margin-top:10px}
+input.c,select{width:100%;margin-top:4px;padding:10px;font-size:16px;background:#2b2f55;color:#fff;border:0;border-radius:6px}
+button.b{width:100%;margin-top:10px;padding:12px;font-size:15px;border:0;border-radius:8px;background:#4be8f0;color:#06102b;font-weight:700}
+button.s{background:#2b2f55;color:#fff}
+ol{font-size:13px;line-height:1.6;padding-left:18px;margin-top:8px}
+p.n{font-size:12px;opacity:.8;margin-top:8px}
+.bar{display:flex;align-items:stretch;gap:6px}
+.bar #testo{flex:1;min-width:0}
+.ic{width:54px;border:0;border-radius:6px;background:#2b2f55;color:#fff;font-size:22px;flex:none}
+.ic.rec{background:#e33cf0}
+[hidden]{display:none!important}
+.az{display:inline-block;margin:8px 8px 0 0;padding:9px 14px;border-radius:8px;background:#4be8f0;color:#06102b;font-weight:700;border:0;font-size:14px}
+textarea.c{width:100%;margin-top:4px;padding:10px;font:inherit;font-size:16px;background:#2b2f55;color:#fff;border:0;border-radius:6px}
+label.t{display:flex;justify-content:space-between;align-items:center;font-size:15px;margin-top:12px}
+label.t input{width:22px;height:22px}
+.foto{max-width:100%;border-radius:8px;margin-top:8px}
+
+:root{--c:#5fe9ff;--bg:#03070d;--line:#5fe9ff33;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+html,body{background:var(--bg);color:#dff8ff;font-family:-apple-system,system-ui,sans-serif}
+body{background-image:linear-gradient(#5fe9ff08 1px,transparent 1px),linear-gradient(90deg,#5fe9ff08 1px,transparent 1px);background-size:32px 32px}
+header{display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 16px 10px;border-bottom:1px solid var(--line);text-align:left}
+#logo{width:auto;margin:0;font:600 15px var(--mono);letter-spacing:.5em;color:var(--c)}
+#gear{position:static;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--c);display:grid;place-items:center}
+#core{width:min(58vw,230px);margin:5vh auto 14px;flex:none;transition:width .4s,margin .4s;display:block;filter:drop-shadow(0 0 10px #5fe9ff66)}
+#core g{transform-origin:100px 100px;animation:gira 24s linear infinite}
+#core g.r{animation-duration:14s;animation-direction:reverse}
+#core .n{transform-origin:100px 100px;animation:respira 4s ease-in-out infinite}
+body.pensa #core g{animation-duration:2.5s}
+body.parla #core .n{animation-duration:.6s}
+body:has(#bmic.rec) #core{color:#ff5f87}
+body:has(.m) #core{width:84px;margin:10px auto 0}
+body:has(.m) #saluto{display:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes respira{50%{transform:scale(1.18);opacity:.7}}
+@media(prefers-reduced-motion:reduce){#core *{animation:none!important}}
+#core{color:var(--c)}
+#ora{font:200 46px var(--mono);letter-spacing:.08em;text-align:center;margin-top:0;flex:none}
+body:has(.m) #ora{font-size:18px}
+#saluto{font-size:14px;color:#7fa6b5;text-align:center;padding:6px 28px;flex:none}
+.io{background:none;border:1px solid var(--line);border-radius:12px 12px 2px 12px}
+.j{border-left:2px solid var(--c);padding-left:12px}
+.j img{border-color:var(--line)}
+form{padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.bar{align-items:center;gap:4px;border:1px solid var(--line);border-radius:30px;padding:5px;background:#07121d}
+#testo{background:none;padding:12px 14px;font-size:16px;border-radius:0}
+#testo::placeholder{color:#6d909e}
+.ic{width:42px;height:42px;border-radius:50%;background:none;color:var(--c);display:grid;place-items:center}
+.ic.rec{background:#ff5f87;color:#fff}
+dialog{background:#07121d;border-color:var(--line)}
+input.c,select,textarea.c{background:#0d1d2b}
+button.b,.az{background:var(--c)}
+button.b.s{background:#0d1d2b}
+</style>
+</head>
+<body>
+<div id="app">
+<header><div id="logo">J.A.R.V.I.S</div><button id="gear" aria-label="Impostazioni"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></header>
+<svg id="core" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+<g><circle cx="100" cy="100" r="94" stroke-width="1" stroke-dasharray="1 6"/><circle cx="100" cy="100" r="84" stroke-width="2" stroke-dasharray="120 50 20 74"/></g>
+<g class="r"><circle cx="100" cy="100" r="66" stroke-width="6" stroke-dasharray="3 9" opacity=".6"/><circle cx="100" cy="100" r="52" stroke-width="1" stroke-dasharray="200 40"/></g>
+<g class="n"><circle cx="100" cy="100" r="28" stroke-width="1.5"/><circle cx="100" cy="100" r="13" fill="currentColor" stroke="none"/></g>
+</svg>
+<div id="ora"></div>
+<div id="saluto"></div>
+<main id="chat"></main>
+<form id="f"><div class="bar"><button type="button" class="ic" id="bfoto" aria-label="Fotocamera" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button><input id="testo" placeholder="scrivi cio che pensi..." aria-label="Messaggio" autocomplete="off" enterkeyhint="send"><button type="button" class="ic" id="bmic" aria-label="Microfono" hidden><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div></form>
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+</div>
+
+<dialog id="imp">
+<h2>Impostazioni</h2>
+<h3>Cervello: Gemini</h3>
+<label>Chiave API Gemini<input class="c" id="gk" type="password" placeholder="da aistudio.google.com"></label>
+<label>Modello<input class="c" id="gm"></label>
+<h3>Voce: ElevenLabs</h3>
+<label>Chiave API ElevenLabs<input class="c" id="ek" type="password" placeholder="da elevenlabs.io"></label>
+<label>ID della voce<input class="c" id="ev"></label>
+<label>Voce attiva<select id="von"><option value="si">Sì</option><option value="no">No</option></select></label>
+<h3>Immagini da Wikipedia</h3>
+<label>Massimo al giorno<input class="c" id="mx" type="number" min="0" max="100"></label>
+<button class="b" id="salva">Salva</button>
+<button class="b s" id="prova">Prova voce</button>
+<p class="n" id="stato"></p>
+<h3>Funzioni</h3>
+<p class="n">Si attivano qui, oppure da sole quando le chiede a Jarvis.</p>
+<label class="t">📷 Fotocamera e diagnostica<input type="checkbox" id="f_foto"></label>
+<label class="t">🎤 Microfono<input type="checkbox" id="f_mic"></label>
+<label class="t">🌤 Briefing con meteo<input type="checkbox" id="f_brief"></label>
+<label class="t">📚 Studio e idee<input type="checkbox" id="f_studio"></label>
+<label class="t">📱 Comandi Rapidi<input type="checkbox" id="f_comandi"></label>
+<label class="t">🔒 Verifica e trappola<input type="checkbox" id="f_trappola"></label>
+<label>Lunghezza risposte<select id="lung"><option value="auto">Automatica</option><option value="brevi">Brevi</option><option value="dettagliate">Dettagliate</option></select></label>
+<h3>Priorità di oggi</h3>
+<textarea class="c" id="prio" rows="3" placeholder="una per riga"></textarea>
+<h3>Comandi Rapidi</h3>
+<label>Nomi dei suoi comandi, separati da virgola<input class="c" id="comandi"></label>
+<p class="n">In Comandi Rapidi crei comandi con questi stessi nomi.</p>
+<h3>Frase di verifica</h3>
+<label>Frase<input class="c" id="frase" type="password" autocomplete="off"></label>
+<button class="b s" id="aut">Autorizza la fotocamera</button>
+<p class="n">Con la trappola attiva, per aprire le impostazioni serve la frase. Se è sbagliata scatta un allarme e una foto. Non è una vera protezione del telefono.</p>
+<div id="intrusi"></div>
+<button class="b" id="salva2">Salva</button>
+<h3>Hey Jarvis e automazioni</h3>
+<ol>
+<li>Comandi Rapidi: nuovo comando "Jarvis" con "Apri URL" e il link di questo sito.</li>
+<li>Impostazioni → Accessibilità → Scorciatoie vocali: aggiunga il comando e registri "Hey Jarvis".</li>
+<li>Mattina: automazione "Ora del giorno" che apre il link con <b>?briefing=1</b> in fondo.</li>
+<li>Batteria: automazione "Livello batteria" sotto il 20% che apre il link con <b>?batteria=20</b> in fondo.</li>
+</ol>
+<h3>Metterlo su GitHub</h3>
+<ol>
+<li>Su github.com apra il repository JARVIS (o ne crei uno pubblico).</li>
+<li>Add file → Upload files.</li>
+<li>Carichi <b>index.html</b> e prema Commit changes.</li>
+<li>Settings → Pages → Deploy from a branch → main → Save.</li>
+<li>Apra il link e inserisca qui le chiavi.</li>
+</ol>
+<p class="n">Le chiavi restano solo in questo browser. Non le scriva mai nel file che carica su GitHub.</p>
+<button class="b s" id="canc">Cancella chat</button>
+<button class="b s" id="chiudi">Chiudi</button>
+</dialog>
+
+<dialog id="ver">
+<h2>Verifica</h2>
+<label>Frase di verifica<input class="c" id="vf" type="password" autocomplete="off"></label>
+<button class="b" id="vok">Conferma</button>
+<button class="b s" id="vno">Annulla</button>
+<button class="b s" id="vres">Dimenticata: cancella tutti i dati</button>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const leggi=(k,d)=>{try{const v=localStorage.getItem('jv_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const scrivi=(k,v)=>{try{localStorage.setItem('jv_'+k,JSON.stringify(v))}catch(e){}};
+const cfg=Object.assign({gk:'',gm:'gemini-flash-latest',ek:'',ev:'onwK4e9ZLuTAKqWW03F9',von:'si',mx:10,lung:'auto',prio:'',comandi:'Musica, Volume, Concentrazione, Risparmio energetico',frase:''},leggi('cfg',{}));
+const NOMI={foto:'Fotocamera',mic:'Microfono',brief:'Briefing',studio:'Studio',comandi:'Comandi Rapidi',trappola:'Verifica e trappola'};
+let fun=Object.assign({foto:false,mic:false,brief:false,studio:false,comandi:false,trappola:false},leggi('fun',{}));
+let storia=leggi('storia',[]), occupato=false;
+const audio=new Audio();
+audio.onplaying=()=>document.body.classList.add('parla');
+audio.onpause=audio.onended=()=>document.body.classList.remove('parla');
+
+function orologio(){
+  const d=new Date(),h=d.getHours();
+  $('ora').textContent=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  $('saluto').textContent=(h>=5&&h<18?'buongiorno':'buonasera')+' signore, cosa devo fare per lei oggi?';
+}
+orologio();setInterval(orologio,1000);
+
+function bolla(t,chi){
+  const e=document.createElement('div');e.className='m '+chi;e.textContent=t;
+  $('chat').appendChild(e);$('chat').scrollTop=1e9;return e;
+}
+storia.forEach(m=>bolla(m.parts[0].text,m.role==='user'?'io':'j'));
+
+function barra(){$('bfoto').hidden=!fun.foto;$('bmic').hidden=!fun.mic}
+function apri(){
+  if(fun.trappola&&cfg.frase){$('vf').value='';$('ver').showModal();return}
+  mostra();
+}
+function mostra(){
+  for(const k in cfg)$(k).value=cfg[k];
+  for(const k in fun)$('f_'+k).checked=fun[k];
+  $('stato').textContent='';
+  const box=$('intrusi');box.textContent='';
+  leggi('intrusi',[]).forEach(x=>{
+    const p=document.createElement('p');p.className='n';p.textContent='Tentativo errato: '+x.q+(x.dove?' · posizione '+x.dove:'');
+    box.appendChild(p);
+    if(x.f){const i=new Image();i.src=x.f;i.className='foto';box.appendChild(i)}
+  });
+  $('imp').showModal();
+}
+function salva(){
+  for(const k in cfg)cfg[k]=$(k).value.trim();
+  cfg.mx=Math.max(0,parseInt(cfg.mx)||0);
+  for(const k in fun)fun[k]=$('f_'+k).checked;
+  scrivi('cfg',cfg);scrivi('fun',fun);barra();
+}
+$('gear').onclick=apri;
+$('salva').onclick=$('salva2').onclick=()=>{salva();$('stato').textContent='Salvato, signore.';if($('imp').open)$('imp').close()};
+$('chiudi').onclick=()=>$('imp').close();
+$('canc').onclick=()=>{storia=[];scrivi('storia',storia);$('chat').textContent='';$('imp').close()};
+$('prova').onclick=async()=>{salva();sblocca();$('stato').textContent='Provo...';
+  const err=await parla('Sistemi operativi, signore.');$('stato').textContent=err||'Voce funzionante.'};
+
+// iPhone: l'audio va sbloccato con un tocco
+function sblocca(){
+  if(audio.dataset.ok)return;
+  audio.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+  audio.play().then(()=>audio.dataset.ok=1).catch(()=>{});
+}
+
+async function parla(testo){
+  if(cfg.von==='no')return 'La voce è disattivata.';
+  if(!cfg.ek)return 'Manca la chiave ElevenLabs.';
+  try{
+    const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(cfg.ev),{
+      method:'POST',headers:{'xi-api-key':cfg.ek,'Content-Type':'application/json'},
+      body:JSON.stringify({text:testo.slice(0,600),model_id:'eleven_flash_v2_5'})});
+    if(!r.ok){
+      const j=await r.json().catch(()=>({}));
+      return 'ElevenLabs: '+(j.detail?.message||'errore '+r.status);
+    }
+    URL.revokeObjectURL(audio.src);
+    audio.src=URL.createObjectURL(await r.blob());
+    await audio.play();return '';
+  }catch(e){return 'Non riesco a riprodurre la voce.'}
+}
+
+async function immagine(cerca,el){
+  const oggi=new Date().toDateString();
+  let c=leggi('img',{g:oggi,n:0});if(c.g!==oggi)c={g:oggi,n:0};
+  if(c.n>=cfg.mx)return;
+  try{
+    const u='https://it.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages|info&inprop=url&pithumbsize=600&gsrsearch='+encodeURIComponent(cerca);
+    const p=Object.values((await (await fetch(u)).json()).query?.pages||{})[0];
+    if(!p?.thumbnail)return;
+    const i=new Image();i.src=p.thumbnail.source;i.alt=p.title;i.onload=()=>$('chat').scrollTop=1e9;
+    const a=document.createElement('a');a.href=p.fullurl;a.target='_blank';a.textContent='Wikipedia: '+p.title;
+    el.append(i,a);scrivi('img',{g:oggi,n:c.n+1});
+  }catch(e){}
+}
+
+function azione(el,testo,fn){
+  const b=document.createElement('button');b.type='button';b.className='az';b.textContent=testo;b.onclick=fn;el.appendChild(b);
+}
+const comando=n=>location.href='shortcuts://run-shortcut?name='+encodeURIComponent(n);
+
+function posizione(){
+  return new Promise(ok=>{
+    if(!navigator.geolocation)return ok(null);
+    navigator.geolocation.getCurrentPosition(p=>ok(p.coords),()=>ok(null),{timeout:8000});
+  });
+}
+async function meteo(){
+  const c=await posizione();if(!c)return 'Meteo non disponibile: posizione non concessa.';
+  try{
+    const j=await (await fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.latitude.toFixed(2)+'&longitude='+c.longitude.toFixed(2)+'&current=temperature_2m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1')).json();
+    return 'Meteo di oggi (Open-Meteo): ora '+j.current.temperature_2m+'°C, minima '+j.daily.temperature_2m_min[0]+'°C, massima '+j.daily.temperature_2m_max[0]+'°C, probabilità di pioggia '+j.daily.precipitation_probability_max[0]+'%.';
+  }catch(e){return 'Meteo non disponibile.'}
+}
+
+async function chiedi(extra,parti){
+  const lung={auto:'brevi, ma dettagliate quando si approfondisce un progetto o lo studio',brevi:'molto brevi',dettagliate:'dettagliate'}[cfg.lung];
+  const sistema='Sei J.A.R.V.I.S., assistente personale. Rispondi in italiano, chiamando l\'utente "signore", con cortesia da maggiordomo britannico, calma e ironia asciutta; battuta pungente se fa una mossa avventata. Risposte '+lung+'. Non usare markdown. Ora e data: '+new Date().toLocaleString('it-IT')+
+  '. Puoi: analizzare foto (oggetti, etichette, circuiti, pezzi rotti, appunti; segnala i rischi elettrici e dichiara i dubbi), aiutare nello studio, fare il briefing. Non puoi controllare il telefono né leggere notifiche, chiamate o batteria: non fingere di farlo.'+
+  ' Priorità salvate: '+(cfg.prio||'nessuna')+'.'+
+  ' Comandi Rapidi disponibili: '+cfg.comandi+'.'+
+  ' Etichette da mettere in fondo, solo quando servono:'+
+  ' [IMG: titolo voce di Wikipedia] se un\'immagine aiuta;'+
+  ' [FUNZIONE: foto|mic|brief|studio|comandi|trappola] se la richiesta riguarda quella funzione;'+
+  ' [AZIONE: nome esatto del comando] se chiede di agire su musica, volume, concentrazione o energia (comparirà un tasto da toccare, non dire di averlo già fatto);'+
+  ' [PRIORITA: testo] se chiede di segnarsi un impegno.'+(extra||'');
+  const contents=storia.slice(-20).map(m=>({role:m.role,parts:m.parts.slice()}));
+  if(parti)contents[contents.length-1].parts.push(...parti);
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.gm)+':generateContent',{
+    method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.gk},
+    body:JSON.stringify({systemInstruction:{parts:[{text:sistema}]},contents})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(r.status===429?'Limite gratuito di Gemini raggiunto, riprovi più tardi.':(j.error?.message||'errore '+r.status));
+  const t=(j.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('Risposta vuota, riprovi.');
+  return t;
+}
+
+// opz: parti (foto o audio), mostra (URL foto), briefing
+async function invia(t,opz={}){
+  if(occupato)return;
+  if(!cfg.gk){apri();$('stato').textContent='Prima mi serve la chiave Gemini, signore.';return}
+  occupato=true;document.body.classList.add('pensa');
+  const mia=bolla(t,'io');
+  if(opz.mostra){const i=new Image();i.src=opz.mostra;i.className='foto';mia.appendChild(i)}
+  storia.push({role:'user',parts:[{text:t}]});
+  const el=bolla('...','j');
+  try{
+    let extra=opz.extra||'';
+    if(opz.briefing||/briefing|che tempo|meteo/i.test(t))extra+=' '+await meteo();
+    const grezzo=await chiedi(extra,opz.parti);
+    const tag=n=>[...grezzo.matchAll(new RegExp('\\['+n+':\\s*([^\\]]+)\\]','gi'))].map(m=>m[1].trim());
+    const risposta=grezzo.replace(/\[(IMG|FUNZIONE|AZIONE|PRIORITA|TRASCRIZIONE):[^\]]*\]/gi,'').trim()||'Fatto, signore.';
+    const detto=tag('TRASCRIZIONE')[0];
+    if(detto){mia.textContent=detto;storia[storia.length-1].parts=[{text:detto}]}
+    el.textContent=risposta;
+    storia.push({role:'model',parts:[{text:risposta}]});
+    storia=storia.slice(-40);scrivi('storia',storia);
+    tag('FUNZIONE').forEach(f=>{
+      f=f.toLowerCase();if(!(f in fun))return;
+      if(!fun[f]){fun[f]=true;scrivi('fun',fun);barra();bolla('🔓 Funzione sbloccata: '+NOMI[f],'j')}
+      if(f==='foto')azione(el,'📷 Scatta',()=>$('file').click());
+      if(f==='trappola'&&!cfg.frase)azione(el,'Imposta la frase',apri);
+    });
+    const ok=cfg.comandi.split(',').map(x=>x.trim());
+    tag('AZIONE').forEach(a=>{const n=ok.find(x=>x.toLowerCase()===a.toLowerCase());if(n)azione(el,'▶ '+n,()=>comando(n))});
+    tag('PRIORITA').forEach(p=>{cfg.prio=(cfg.prio?cfg.prio+'\n':'')+p;scrivi('cfg',cfg)});
+    const img=tag('IMG')[0];if(img)immagine(img,el);
+    const err=await parla(risposta);
+    if(err&&cfg.ek&&cfg.von!=='no')azione(el,'🔊 Ascolta',()=>parla(risposta));
+  }catch(x){storia.pop();el.textContent='Mi dispiace signore: '+x.message;if(!opz.parti)$('testo').value=t}
+  occupato=false;document.body.classList.remove('pensa');$('chat').scrollTop=1e9;
+}
+
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const t=$('testo').value.trim();if(!t||occupato)return;
+  sblocca();$('testo').value='';invia(t);
+};
+
+// fotocamera
+function riduci(file){
+  return new Promise((ok,no)=>{
+    const i=new Image();
+    i.onload=()=>{
+      const k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement('canvas');
+      c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+      URL.revokeObjectURL(i.src);ok(c.toDataURL('image/jpeg',.82));
+    };
+    i.onerror=no;i.src=URL.createObjectURL(file);
+  });
+}
+$('bfoto').onclick=()=>{sblocca();$('file').click()};
+$('file').onchange=async()=>{
+  const f=$('file').files[0];$('file').value='';if(!f||occupato)return;
+  try{
+    const u=await riduci(f),q=$('testo').value.trim()||'Cosa vede in questa foto? C\'è qualcosa di strano o da sistemare?';
+    $('testo').value='';
+    invia(q,{mostra:u,parti:[{inlineData:{mimeType:'image/jpeg',data:u.split(',')[1]}}]});
+  }catch(e){bolla('Non riesco a leggere la foto, signore.','j')}
+};
+
+// microfono: registra, converte in WAV, invia a Gemini
+let reg=null;
+async function wav(blob){
+  const AC=window.AudioContext||window.webkitAudioContext,a=new AC();
+  const b=await a.decodeAudioData(await blob.arrayBuffer());a.close();
+  const o=new OfflineAudioContext(1,Math.ceil(b.duration*16000),16000),src=o.createBufferSource();
+  src.buffer=b;src.connect(o.destination);src.start();
+  const d=(await o.startRendering()).getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2));
+  const str=(p,x)=>[...x].forEach((c,i)=>v.setUint8(p+i,c.charCodeAt(0)));
+  str(0,'RIFF');v.setUint32(4,36+d.length*2,true);str(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,'data');v.setUint32(40,d.length*2,true);
+  d.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+  return new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(new Blob([v]))});
+}
+$('bmic').onclick=async()=>{
+  sblocca();
+  if(reg){reg.stop();return}
+  if(occupato)return;
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true}),pezzi=[];
+    reg=new MediaRecorder(s);
+    reg.ondataavailable=e=>pezzi.push(e.data);
+    const stop=setTimeout(()=>reg&&reg.stop(),30000);
+    reg.onstop=async()=>{
+      clearTimeout(stop);s.getTracks().forEach(t=>t.stop());$('bmic').classList.remove('rec');
+      const tipo=reg.mimeType;reg=null;
+      try{
+        const data=await wav(new Blob(pezzi,{type:tipo}));
+        invia('🎤 messaggio vocale',{parti:[{inlineData:{mimeType:'audio/wav',data}}],extra:' Rispondi al messaggio vocale e aggiungi in fondo [TRASCRIZIONE: parole esatte].'});
+      }catch(e){bolla('Non ho capito la registrazione, signore.','j')}
+    };
+    reg.start();$('bmic').classList.add('rec');
+  }catch(e){reg=null;bolla('Microfono non disponibile: apra il sito da GitHub e tocchi Consenti.','j')}
+};
+
+// verifica e trappola
+async function scatto(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:480}});
+    const v=document.createElement('video');v.muted=true;v.playsInline=true;v.srcObject=s;await v.play();
+    await new Promise(r=>setTimeout(r,700));
+    const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+    s.getTracks().forEach(t=>t.stop());return c.toDataURL('image/jpeg',.6);
+  }catch(e){return ''}
+}
+function allarme(){
+  try{
+    const a=new (window.AudioContext||window.webkitAudioContext)();
+    for(let i=0;i<6;i++){const o=a.createOscillator();o.type='square';o.frequency.value=i%2?660:990;o.connect(a.destination);o.start(a.currentTime+i*.25);o.stop(a.currentTime+i*.25+.22)}
+  }catch(e){}
+}
+$('vok').onclick=async()=>{
+  const giusta=$('vf').value.trim().toLowerCase()===cfg.frase.toLowerCase();
+  $('ver').close();
+  if(giusta)return mostra();
+  allarme();
+  bolla('Accesso negato. Un tentativo ammirevole, ma lei non è il signore.','j');
+  const f=await scatto(),c=await posizione();
+  const l=leggi('intrusi',[]);
+  l.unshift({q:new Date().toLocaleString('it-IT'),f,dove:c?c.latitude.toFixed(4)+', '+c.longitude.toFixed(4):''});
+  scrivi('intrusi',l.slice(0,5));
+};
+$('vf').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('vok').click()}};
+$('vno').onclick=()=>$('ver').close();
+$('vres').onclick=()=>{
+  if(!confirm('Cancello chiavi, chat, priorità e foto?'))return;
+  try{Object.keys(localStorage).filter(k=>k.startsWith('jv_')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  location.reload();
+};
+$('aut').onclick=async()=>{$('stato').textContent='Attendo...';const f=await scatto();await posizione();$('stato').textContent=f?'Fotocamera autorizzata.':'Fotocamera non autorizzata.';alert($('stato').textContent)};
+
+barra();
+const q=new URLSearchParams(location.search);
+if(q.has('batteria'))bolla('Signore, la batteria è intorno al '+(parseInt(q.get('batteria'))||20)+'%. Le suggerisco un caricatore, prima che l\'iPhone decida per lei.','j');
+if(q.has('briefing')&&cfg.gk)invia('Mi faccia il briefing di oggi.',{briefing:true});
+</script>
+</body>
+</html>
